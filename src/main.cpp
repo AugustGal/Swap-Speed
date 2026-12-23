@@ -148,7 +148,11 @@ namespace ClipGeneratorHandler
 void Listener(SKSE::MessagingInterface::Message* message) noexcept
 {
     if (message->type == SKSE::MessagingInterface::kDataLoaded) {
-
+        if (!GetModuleHandleW(L"ComprehensiveAttackRatePatch.dll")) {
+            logger::warn("Comprehensive Attack Rate Patch not detected. Skipped hook installation");
+            return;
+        }
+        
         ClipGeneratorHandler::InstallHook();
     }
 }
